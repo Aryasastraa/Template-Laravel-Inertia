@@ -7,6 +7,18 @@ Kit untuk memulai project **Laravel 13** dengan arsitektur **Modular Monolith**.
 - **Tampilan React + Inertia** dengan sidebar shadcn, tabel data, dan form.
 - **Aturan arsitektur untuk AI agent** (`AGENTS.md` + `.agents/`), skill agent, dan folder dokumentasi `doc/` (`plan`, `test`, `ops`, `security`).
 
+## Mulai cepat
+
+Tiga perintah di PowerShell (detail dan penjelasan ada di [bagian 3](#3-pasang-paket-lengkap-disarankan)):
+
+```powershell
+composer create-project laravel/laravel:^13.0 toko-online
+C:\laravel-modular-kit\install.ps1 -Target .\toko-online -Name "Toko Online" -Force -Clean -Frontend react-inertia -WithAuth
+cd toko-online; php artisan migrate; php artisan module:sync-permissions
+```
+
+Lalu buat akun admin (`php artisan user:create-admin email@anda.com`), jalankan `npm run build` dan `php artisan serve`, dan buka http://localhost:8000/login.
+
 ## Daftar isi
 
 1. [Pilih cara pasang](#1-pilih-cara-pasang)
@@ -325,5 +337,3 @@ Resolver halaman: `Inertia::render('OrderItem/Index')` memuat `resources/js/modu
 | Role baru tidak punya hak akses modul baru | Jalankan `php artisan module:sync-permissions`, lalu edit role dan centang haknya |
 | Ingin ganti `-SkillsFor` | Folder lama tidak dihapus oleh skrip. Hapus folder skill yang tidak dipakai secara manual |
 | `Command user:create-admin` bilang email sudah ada | Akun dengan email itu sudah dibuat. Pakai email lain atau ubah dari menu Pengguna |
-#   T e m p l a t e - L a r a v e l - I n e r t i a  
- 
